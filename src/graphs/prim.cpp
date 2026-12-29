@@ -46,7 +46,6 @@ struct Array
 
     void RemoveLast()
     {
-        arr[n] = 0;
         n--;
     }
 
@@ -265,12 +264,13 @@ int main()
         d.Destroy();
         p.Destroy();
         v.Destroy();
-
+        set.Destroy();
     }
     for (int l = 0; l <Output.n ; ++l)
     {
         cout<< "Scenario #" << l+1 << endl;
         cout<< "Frog Distance = " << fixed << setprecision(3) << Output[l] <<endl<<endl;
     }
+    Output.Destroy();
     return 0;
 }

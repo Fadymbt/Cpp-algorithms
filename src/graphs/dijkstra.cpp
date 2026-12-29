@@ -128,8 +128,7 @@ struct Heap
         }
         if (IsBefore(a[x], a[ind]))
         {
-            swap(a[x].v, a[ind].v);
-            swap(a[x].w, a[ind].w);
+            Swap(a[x], a[ind]);
             Swap(pos[a[x].v], pos[a[ind].v]);
             MoveDown(x);
         }
@@ -260,6 +259,7 @@ int main()
         int cost = -1;
         while(heap.a.n > 0)
         {
+            if (currentNode.w == INT_MAX) { break; } // the rest of the nodes are unreachable
             for (int j = 0; j < graph.nodes[currentNode.v].adj.n ; j++)
             {
 
@@ -281,6 +281,9 @@ int main()
         if(firstServer==secondServer){cost=0;}
         Out.Addlast(cost);
 
+        v.Destroy();
+        graph.Destroy();
+        heap.Destroy();
     }
 
 

@@ -12,13 +12,15 @@ void Restore(int i) {B[F[i]] = i; F[B[i]] = i;}
 void InitDancingLinks(int n)
 {
     int i;
-    for(i = 0; i < n; i++) F[i] = i + 1; F[n] = 0;
-    for(i = n; i > 0; i--) B[i] = i - 1; B[0] = n;
+    for(i = 0; i < n; i++) F[i] = i + 1;
+    F[n] = 0;
+    for(i = n; i > 0; i--) B[i] = i - 1;
+    B[0] = n;
 }
 
 bool fdiag_taken[29];
 bool bdiag_taken[29];
-bool bad_squares[15][15];
+bool bad_squares[15][15]; // true where a queen may be placed ('.'), false where it may not ('*')
 bool col_taken[15];
 int num_sols;
 int number;
@@ -63,7 +65,7 @@ void Backtrack1(int r)
             col_taken[c] = true;
             fdiag_taken[r - c + (number - 1)] = true;
             bdiag_taken[r + c] = true;
-            Backtrack(r + 1);
+            Backtrack1(r + 1);
             col_taken[c] = false;
             fdiag_taken[r - c + (number - 1)] = false;
             bdiag_taken[r + c] = false;
@@ -146,5 +148,3 @@ int main()
     Compute();
     return 0;
 }
-
-

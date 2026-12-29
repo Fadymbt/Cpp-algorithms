@@ -125,18 +125,12 @@ int main()
         cin >> numOfCitizens ;
         cin >> numOfPairs;
         ds.Initialize(numOfCitizens);
-//        ds.num_nodes.Print();
-//        ds.parent.Print();
-//        cout << endl << endl;
         for(int i = 0; i < numOfPairs; i++)
         {
             int num1,num2;
             cin >> num1;
             cin >> num2;
             ds.Union(num1, num2);
-//            ds.num_nodes.Print();
-//            ds.parent.Print();
-//            cout << endl;
         }
         int max = ds.num_nodes[0];
         for(int j = 1; j < ds.num_nodes.n; j++)
@@ -147,31 +141,12 @@ int main()
             }
         }
         arr.AddLast(max);
+        ds.Destroy();
     }
     for(int i = 0; i < arr.n; i++)
     {
         cout << arr[i] << endl;
     }
-    ds.Destroy();
     arr.Destroy();
     return 0;
 }
-
-
-
-//n = 7
-//numbers 1 2 3 4 5 6 7
-//parents 0 1 2 3 4 5 6
-//rank    0 0 0 0 0 0 0
-
-//Union (0,2)
-//n = 7
-//numbers 1 2 3 4 5 6 7
-//parents 0 1 0 3 4 5 6
-//rank    1 0 0 0 0 0 0
-
-//Union
-//n = 7
-//numbers 1 2 3 4 5 6 7
-//parents 0 1 0 3 4 5 6
-//rank    1 0 0 0 0 0 0

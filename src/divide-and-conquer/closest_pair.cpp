@@ -171,9 +171,8 @@ int main()
             cout << "INFINITY" << endl;
         }
 
-        numberOfPoints = 0;
+        delete[] pointsArr;
     }
 
-    delete[] pointsArr;
     return 0;
 }

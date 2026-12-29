@@ -197,6 +197,8 @@ int main()
         }
 
         totalWeights.AddLast(weight);
+        ds.Destroy();
+        delete[] arr;
         cin >> m >> n;
     }
 
@@ -204,19 +206,7 @@ int main()
     {
         cout << totalWeights[i] << endl;
     }
+    totalWeights.Destroy();
 
     return 0;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -337,9 +337,12 @@ void Compute() // Get input and call ComputeEditDist() whenever needed
         {
             break;
         }
-        fgets(b, 82, stdin);
-		a[strlen(a) - 1]=0;
-		b[strlen(b) - 1]=0;
+        if(!fgets(b, 82, stdin))
+        {
+            break;
+        }
+		if(strlen(a) > 0 && a[strlen(a) - 1] == '\n') a[strlen(a) - 1]=0; // remove the new line, if there is one
+		if(strlen(b) > 0 && b[strlen(b) - 1] == '\n') b[strlen(b) - 1]=0;
 		if(cas) cout<<endl; // print an empty line between test cases
 		int N = strlen(a), M = strlen(b);
 		cout << ComputeEditDist(N,M) << endl;

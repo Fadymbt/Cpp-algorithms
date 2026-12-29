@@ -60,6 +60,12 @@ void MatChainBottomUp(int n)
         {
             int j = i + s;
 
+            if(s == 1)
+            {
+                T[i][j] = 0; // a single matrix needs no multiplications
+                continue;
+            }
+
             T[i][j] = numeric_limits<int>::max();
 
             for (int  k = i + 1; k < j; ++k)

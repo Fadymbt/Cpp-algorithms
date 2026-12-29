@@ -79,7 +79,7 @@ int Bound(int i, int w) // upper bound on the total value of items [i..n-1] that
         }
         i++;
     }
-    if((tempWeight + a[i].w) > w)
+    if(i < n && (tempWeight + a[i].w) > w) // add the part of the next item that still fits
     {
         tempValue -= (((double)tempWeight - (double)w)*((double)a[i].v / (double)a[i].w));
         return tempValue;
@@ -149,5 +149,3 @@ int main()
 	Compute();
 	return 0;
 }
-
-

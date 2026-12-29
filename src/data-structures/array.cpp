@@ -167,7 +167,7 @@ struct Queue
 void BFS(Graph& g, int s)
 {
     Queue<int> q;
-    q.Initialize(100);
+    q.Initialize(g.n); // every node is added to the queue at most once
     Array<int> arr;
     arr.Initialize();
     for(int i = 0; i < g.n; i++)
@@ -189,7 +189,6 @@ void BFS(Graph& g, int s)
     while(q.Num())
     {
         int cur = q.Pop();
-       // cout << cur << " ";
         for(int i = 0; i < g.nodes[cur].adj.n; i++)
         {
             int x = g.nodes[cur].adj[i];
@@ -225,6 +224,9 @@ void BFS(Graph& g, int s)
     }
     q.Destroy();
     arr.Destroy();
+    delete[] vis;
+    delete[] dst;
+    delete[] pre;
     cout << endl;
 }
 
@@ -255,8 +257,6 @@ int main()
         BFS(graph, temp);
     }
 
-
-    //graph.Print();
     graph.Destroy();
 
     return 0;

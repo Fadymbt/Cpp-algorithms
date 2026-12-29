@@ -63,7 +63,7 @@ void Backtrack0(int i) // backtrack using swaps
     }
 }
 
-void Compute0() // do necessay initializations and call Backtrack0()
+void Compute0() // do necessary initializations and call Backtrack0()
 {
     for (int i = 0; i < n; ++i)
     {
@@ -93,7 +93,7 @@ void Backtrack1(int i) // backtrack using the v[] array
     }
 }
 
-void Compute1() // do necessay initializations and call Backtrack1()
+void Compute1() // do necessary initializations and call Backtrack1()
 {
     for (int i = 0; i < n; ++i)
     {
@@ -110,8 +110,10 @@ void Restore(int i) {B[F[i]]=i; F[B[i]]=i;}
 void InitDancingLinks(int n)
 {
     int i;
-    for(i = 0; i < n; i++) F[i] = i + 1; F[n] = 0;
-    for(i = n; i > 0; i--) B[i] = i - 1; B[0] = n;
+    for(i = 0; i < n; i++) F[i] = i + 1;
+    F[n] = 0;
+    for(i = n; i > 0; i--) B[i] = i - 1;
+    B[0] = n;
 }
 // for(i=F[0];i!=0;i=F[i]) iterate on available list indexes
 
@@ -131,7 +133,7 @@ void Backtrack2(int i) // backtrack using dancing links
     }
 }
 
-void Compute2() // do necessay initializations and call Backtrack2()
+void Compute2() // do necessary initializations and call Backtrack2()
 {
     InitDancingLinks(n);
     Backtrack2(0);
@@ -139,7 +141,7 @@ void Compute2() // do necessay initializations and call Backtrack2()
 
 void ComputeCore()
 {
-    // do necessay initializations of dist[][] and best_val
+    // do necessary initializations of dist[][] and best_val
     best_val = numeric_limits<double>::max();
     for (int i = 0; i < n; ++i)
     {
@@ -190,5 +192,3 @@ int main()
     Compute();
     return 0;
 }
-
-

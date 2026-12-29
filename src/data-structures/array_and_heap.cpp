@@ -60,6 +60,14 @@ struct Array
     }
 };
 
+template<class Value>
+void Swap(Value &a, Value &b)
+{
+    Value t = a;
+    a = b;
+    b = t;
+}
+
 template<class elem>
 struct Heap
 {
@@ -76,7 +84,6 @@ struct Heap
     void Destroy()
     {
         a.Destroy();
-       // delete IsBefore;
     }
 
     int Child(int i)
@@ -93,7 +100,7 @@ struct Heap
     {
         while(IsBefore(a[ind], a[Parent(ind)]))
         {
-            swap(a[Parent(ind)], a[ind]);
+            Swap(a[Parent(ind)], a[ind]);
             ind = Parent(ind);
         }
     }
@@ -104,17 +111,17 @@ struct Heap
         int count = 0 ;
         while(ind < a.n && count < a.n )
         {
-            if(Child(ind) < a.n && (IsBefore(a[Child(ind)] , a[ind]) || IsBefore(a[Child(ind) + 1], a[ind])))
+            if(Child(ind) < a.n && (IsBefore(a[Child(ind)] , a[ind]) || (Child(ind) + 1 < a.n && IsBefore(a[Child(ind) + 1], a[ind]))))
             {
                 if(Child(ind) + 1 < a.n && IsBefore(a[Child(ind) + 1] , a[Child(ind)]))
                 {
-                    swap(a[Child(ind) + 1], a[ind]);
+                    Swap(a[Child(ind) + 1], a[ind]);
                     ind = Child(ind) + 1;
                     k = true ;
                 }
                 else
                 {
-                    swap(a[Child(ind)], a[ind]);
+                    Swap(a[Child(ind)], a[ind]);
                     ind = Child(ind);
                     k = true ;
                 }
@@ -157,7 +164,7 @@ bool IsBeforeInt(int& a, int& b)
 int main()
 {
     int siz;
-    Array<int> costArr;
+    Array<long long> costArr; // the total cost can be larger than an int
     costArr.Initialize();
     cin>>siz;
     while(siz !=0){
@@ -170,7 +177,7 @@ int main()
             h.Add(temp);
         }
 
-        int cost = 0;
+        long long cost = 0;
         int sum = 0;
         for(int i = 0; i < siz - 1; i++)
         {
@@ -179,9 +186,7 @@ int main()
             num1 = h.RetrieveFirst();
             num2 = h.RetrieveFirst();
             sum = num1 + num2;
-//            cout << "sum is  " << sum << endl;
             cost += sum;
-//            cout << "cost is  " << cost << endl;
             h.Add(sum);
         }
 
